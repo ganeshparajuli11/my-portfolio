@@ -1,26 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  motion,
-  MotionConfig,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from 'framer-motion'
+import { useLayoutEffect, useRef } from 'react'
 import './App.css'
-import {
-  EASE,
-  fadeUp,
-  slideLeft,
-  slideRight,
-  scaleIn,
-  staggerContainer,
-  letterReveal,
-  expTextContainer,
-} from './animations'
-import skillsReference from './assets/Desktop - 17.png'
-import experienceHeading from './assets/Group 17.png'
-import experienceBlobLeft from './assets/Rectangle 1.png'
-import experienceBlobRight from './assets/Rectangle 2.png'
+import { SmoothScrollProvider } from './components/motion/smooth-scroll-provider'
+import { Reveal } from './components/motion/reveal'
+import { ParallaxLayer } from './components/motion/parallax-layer'
+import { SectionTransition } from './components/motion/section-transition'
+import { gsap } from './lib/gsap'
+import { usePrefersReducedMotion } from './hooks/use-prefers-reduced-motion'
+import { useMediaQuery } from './hooks/use-media-query'
+
+const heroLetters = 'Portfolio'.split('')
 
 const experiences = [
   {
@@ -29,21 +17,21 @@ const experiences = [
     location: 'Kathmandu',
     date: 'Jun 2025 - Mar 2026',
     bullets: [
-      'Designed and built HimalayanUltra, a racing trail platform with event listings, registrations, and winner highlights.',
-      'Designed and built RaceTiming, a company portfolio website with service discovery and inquiry flows.',
-      'Built a Flutter hospital management app for booking appointments, viewing reports, managing medication, and finding nearby hospitals.',
+      'Built HimalayanUltra with event listings, registrations, and winner highlights.',
+      'Shipped RaceTiming with service discovery and inquiry journeys.',
+      'Delivered Flutter hospital management app for appointments and reports.',
     ],
   },
   {
     title: 'UI/UX Designer -> Team Lead',
     company: 'Void Nepal Pvt Ltd · Codynn',
-    location: 'Sukedhara-04, Kathmandu',
+    location: 'Kathmandu',
     date: 'Jun 2022 - Mar 2025',
     bullets: [
-      'Started as a UI/UX designer and progressed into a leadership role managing design and content delivery.',
-      'Led teams to ship web and mobile experiences with consistent design systems and clear handoffs.',
-      'Directed research, wireframing, prototyping, and usability testing to improve product adoption.',
-      'Collaborated with developers and product managers to align user needs with business goals.',
+      'Grew from UI/UX designer to team lead driving design and content delivery.',
+      'Led web and mobile launches with consistent systems and clean handoffs.',
+      'Directed research, wireframes, prototypes, and usability testing.',
+      'Aligned design decisions with product and engineering goals.',
     ],
   },
   {
@@ -52,278 +40,280 @@ const experiences = [
     location: 'Kathmandu',
     date: 'Sep 2025 - Dec 2025',
     bullets: [
-      'Designed a real-estate software platform connecting buyers, sellers, and agents.',
-      'Delivered website flows for uploading listings plus buying and selling properties.',
-      'Partnered with the team to align UX with real-estate product requirements.',
+      'Designed real-estate platform flows for buyers, sellers, and agents.',
+      'Mapped listing, buying, and selling journeys for clarity and speed.',
+      'Collaborated with teams to align UX with product requirements.',
     ],
   },
 ]
 
-// One viewport rule, reused: animate once, when ~25% of the block is on screen.
-const viewportOnce = { once: true, amount: 0.25 } as const
+const skills = ['Frontend', 'Backend', 'Design', 'Mobile']
 
 function App() {
   const heroRef = useRef<HTMLElement>(null)
-  const whoamiRef = useRef<HTMLElement>(null)
-  const prefersReducedMotion = useReducedMotion()
+  const aboutRef = useRef<HTMLElement>(null)
+  const expRef = useRef<HTMLElement>(null)
+  const skillsRef = useRef<HTMLElement>(null)
 
-  // Parallax is kept off for reduced-motion users and on compact (mobile)
-  // screens so the small-screen layout stays calm and uncluttered.
-  const [isCompact, setIsCompact] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)')
-    const sync = () => setIsCompact(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const isTabletUp = useMediaQuery('(min-width: 768px)')
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const enableSmoothScroll = !prefersReducedMotion && isTabletUp
 
-  const parallaxOff = Boolean(prefersReducedMotion) || isCompact
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.hero-bg-blob', { opacity: 0, scale: 0.9, duration: 0.8 })
+        .from('.hero-letter', { yPercent: 110, opacity: 0, stagger: 0.06, duration: 0.8 }, '-=0.4')
+        .from('.hero-portrait', { x: 32, opacity: 0, duration: 0.8 }, '-=0.45')
+        .from('.hero-meta > *', { y: 18, opacity: 0, stagger: 0.12, duration: 0.5 }, '-=0.25')
 
-  // Hero parallax: tracks the hero from the top of the page until it has
-  // scrolled away. The photo drifts down the most (slowest layer); the
-  // wordmark drifts a little (medium layer); the text content scrolls
-  // normally (fastest layer).
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  })
-  const portraitY = useTransform(
-    heroProgress,
-    [0, 1],
-    parallaxOff ? [0, 0] : [0, 72],
-  )
-  const wordmarkY = useTransform(
-    heroProgress,
-    [0, 1],
-    parallaxOff ? [0, 0] : [0, 30],
-  )
-  const heroStageOpacity = useTransform(
-    heroProgress,
-    [0, 0.55, 1],
-    prefersReducedMotion ? [1, 1, 1] : [1, 1, 0.18],
-  )
+      if (prefersReducedMotion || !heroRef.current) return
 
-  // Who Am I parallax: the portrait drifts gently upward as the section
-  // travels past, so the image and the text read at different speeds.
-  const { scrollYProgress: whoamiProgress } = useScroll({
-    target: whoamiRef,
-    offset: ['start end', 'end start'],
-  })
-  const whoamiPortraitY = useTransform(
-    whoamiProgress,
-    [0, 1],
-    parallaxOff ? [0, 0] : [0, -78],
-  )
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
+        .to('.hero-title', { yPercent: -20, scale: 0.94, transformOrigin: '50% 50%' }, 0)
+        .to('.hero-portrait', { yPercent: 12, xPercent: 3 }, 0)
+        .to('.hero-bg-blob', { yPercent: -12, xPercent: 6 }, 0)
+    }, heroRef)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.about-line', {
+        y: prefersReducedMotion ? 0 : 24,
+        opacity: 0,
+        duration: prefersReducedMotion ? 0.2 : 0.6,
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: aboutRef.current,
+          start: 'top 70%',
+          once: true,
+        },
+      })
+
+      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count)
+        const counter = { value: 0 }
+
+        gsap.to(counter, {
+          value: target,
+          duration: prefersReducedMotion ? 0.01 : 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.value)}+`
+          },
+        })
+      })
+    }, aboutRef)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
+
+  useLayoutEffect(() => {
+    const section = expRef.current
+    if (!section || prefersReducedMotion || !isDesktop) return
+
+    const ctx = gsap.context(() => {
+      gsap.set('.exp-role', { autoAlpha: 0, y: 60 })
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=180%',
+          scrub: 1,
+          pin: true,
+        },
+      })
+
+      gsap.utils.toArray<HTMLElement>('.exp-role').forEach((_, index) => {
+        const isLast = index === experiences.length - 1
+
+        timeline
+          .to(`.exp-role-${index + 1}`, { autoAlpha: 1, y: 0, duration: 0.28 })
+          .from(`.exp-role-${index + 1} .exp-bullet`, { autoAlpha: 0, y: 20, stagger: 0.07, duration: 0.2 }, '<0.05')
+
+        if (!isLast) {
+          timeline.to(`.exp-role-${index + 1}`, { autoAlpha: 0, y: -40, duration: 0.2 }, '+=0.22')
+        }
+      })
+    }, expRef)
+
+    return () => ctx.revert()
+  }, [isDesktop, prefersReducedMotion])
+
+  useLayoutEffect(() => {
+    const section = skillsRef.current
+    if (!section) return
+
+    const ctx = gsap.context(() => {
+      if (!prefersReducedMotion) {
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 80%',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        })
+          .fromTo('.skills-core-word', { scale: 0.86, y: 20 }, { scale: 1.04, y: -14, ease: 'none' })
+          .fromTo('.skills-orbit', { rotate: -10 }, { rotate: 12, ease: 'none' }, 0)
+      }
+
+      gsap.from('.skill-card', {
+        opacity: 0,
+        y: prefersReducedMotion ? 0 : 20,
+        stagger: 0.12,
+        duration: prefersReducedMotion ? 0.2 : 0.6,
+        scrollTrigger: {
+          trigger: '.skills-grid',
+          start: 'top 82%',
+          once: true,
+        },
+      })
+    }, skillsRef)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="app">
+    <SmoothScrollProvider enabled={enableSmoothScroll}>
+      <div className={`app ${prefersReducedMotion ? 'reduced-motion' : ''}`}>
         <main>
-          {/* ===========================  HERO  =========================== */}
-          <section className="hero" id="about" ref={heroRef}>
-            <motion.div className="hero-stage" style={{ opacity: heroStageOpacity }}>
-              <span className="hero-name">Ganesh Parajuli</span>
-              <span className="hero-email">parajuliganesh44@gmail.com</span>
+          <section className="hero" id="hero" ref={heroRef}>
+            <ParallaxLayer className="hero-bg-blob" speed={58}>
+              <span />
+            </ParallaxLayer>
+            <div className="hero-stage">
+              <h1 className="hero-title" aria-label="Portfolio">
+                {heroLetters.map((letter, index) => (
+                  <span key={`${letter}-${index}`} className="hero-letter">
+                    {letter}
+                  </span>
+                ))}
+              </h1>
 
-              <motion.img
-                className="hero-wordmark"
-                src="/portfolio-text.png"
-                alt="Portfolio"
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }
-                }
-                animate={
-                  prefersReducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 1, clipPath: 'inset(0 0% 0 0)' }
-                }
-                transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-                style={{ y: wordmarkY }}
-              />
+              <img className="hero-portrait" src="/portrait-cutout.png" alt="Ganesh Parajuli" />
 
-              <motion.img
-                className="hero-portrait"
-                src="/portrait-cutout.png"
-                alt="Ganesh Parajuli"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.1, ease: EASE, delay: 0.45 }}
-                style={{ x: '-50%', y: portraitY }}
-              />
+              <div className="hero-meta">
+                <p className="hero-name">Ganesh Parajuli</p>
+                <a className="hero-email" href="mailto:parajuliganesh44@gmail.com">parajuliganesh44@gmail.com</a>
+                <div className="hero-social">
+                  <a href="https://www.instagram.com/ganeshparajuli44" target="_blank" rel="noreferrer">Instagram</a>
+                  <a href="https://www.linkedin.com/in/ganesh-parajuli" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+                <p className="hero-role">Full Stack Developer · Product Designer</p>
+              </div>
+            </div>
+          </section>
 
-              <div className="hero-social">
-                <a href="https://www.instagram.com/ganeshparajuli44" target="_blank" rel="noreferrer">
-                  <svg className="hero-ig" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                  <span>ganeshparajuli44</span>
-                </a>
-                <a href="https://www.linkedin.com/in/ganesh-parajuli" target="_blank" rel="noreferrer">
-                  <svg className="hero-ln" viewBox="0 32 448 448" aria-hidden="true">
-                    <path
-                      fill="currentColor"
-                      d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
-                    />
-                  </svg>
-                  <span>Ganesh Parajuli</span>
-                </a>
+          <SectionTransition from="green" to="cream" />
+
+          <section className="about" id="about" ref={aboutRef}>
+            <div className="about-layout">
+              <ParallaxLayer className="about-portrait-wrap" speed={90}>
+                <Reveal>
+                  <img className="about-portrait" src="/portrait-full.png" alt="Ganesh in profile" />
+                </Reveal>
+              </ParallaxLayer>
+
+              <div className="about-content">
+                <Reveal className="about-heading-wrap" y={20}>
+                  <h2 className="about-heading">Who am I</h2>
+                </Reveal>
+
+                <p className="about-bio">
+                  <span className="about-line">I am a full-stack product architect who pairs AI-augmented development</span>
+                  <span className="about-line">with strong software architecture to ship polished interfaces quickly.</span>
+                  <span className="about-line">As a cybersecurity tutor, I design with an adversarial mindset.</span>
+                  <span className="about-line">I bridge rapid execution, intuitive UX, and resilient defense.</span>
+                  <span className="about-line">I build tools that help teams move at the speed of thought.</span>
+                </p>
+
+                <div className="about-stats">
+                  <ParallaxLayer className="stat-card" speed={38}><strong data-count="3">0+</strong><span>years in product</span></ParallaxLayer>
+                  <ParallaxLayer className="stat-card" speed={48}><strong data-count="6">0+</strong><span>projects built</span></ParallaxLayer>
+                  <ParallaxLayer className="stat-card" speed={58}><strong data-count="3">0+</strong><span>teams led</span></ParallaxLayer>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <SectionTransition from="cream" to="green" />
+
+          <section className="experience" id="experience" ref={expRef}>
+            <div className="experience-stage">
+              <Reveal y={24}>
+                <h2 className="experience-heading">Experience</h2>
+              </Reveal>
+
+              <div className="experience-journey">
+                {experiences.map((role, index) => (
+                  <article key={role.title} className={`exp-role exp-role-${index + 1}`}>
+                    <ParallaxLayer className="exp-role-blob" speed={36 + index * 14}>
+                      <span />
+                    </ParallaxLayer>
+                    <div className="exp-role-content">
+                      <div className="exp-role-top">
+                        <span className="exp-number">{String(index + 1).padStart(2, '0')}</span>
+                        <div>
+                          <h3>{role.title}</h3>
+                          <p>{role.company} · {role.location} / {role.date}</p>
+                        </div>
+                      </div>
+                      <ul>
+                        {role.bullets.map((bullet) => (
+                          <li key={bullet} className="exp-bullet">{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <SectionTransition from="green" to="cream" />
+
+          <section className="skills" id="skills" ref={skillsRef}>
+            <div className="skills-stage">
+              <div className="skills-core">
+                <h2 className="skills-core-word">Skill</h2>
+                <span className="skills-orbit" aria-hidden="true">creative system · product thinking · engineering</span>
               </div>
 
-              <span className="hero-role">Full Stack Developer · Product Designer</span>
-            </motion.div>
-          </section>
-
-          {/* =========================  WHO AM I  ========================= */}
-          <section className="whoami-section" id="whoami" ref={whoamiRef}>
-            <motion.div
-              className="whoami-stage"
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-            >
-              <h2 className="whoami-sr">Who am I</h2>
-
-              <motion.img
-                className="whoami-who"
-                src="/who.png"
-                alt=""
-                aria-hidden="true"
-                variants={letterReveal(0)}
-              />
-              <motion.img
-                className="whoami-am"
-                src="/am.png"
-                alt=""
-                aria-hidden="true"
-                variants={letterReveal(1)}
-              />
-              <motion.img
-                className="whoami-i"
-                src="/i.png"
-                alt=""
-                aria-hidden="true"
-                variants={letterReveal(2)}
-              />
-
-              <motion.img
-                className="whoami-portrait"
-                src="/portrait-full.png"
-                alt="Ganesh Parajuli"
-                variants={slideLeft}
-                style={{ y: whoamiPortraitY }}
-              />
-
-              <motion.p className="whoami-bio" variants={fadeUp}>
-                I am a full-stack product architect who pairs AI-augmented development
-                with a deep understanding of software architecture to ship polished
-                interfaces at supersonic speeds. As a cybersecurity tutor, I bring an
-                adversarial mindset to the design process, ensuring everything I build is
-                secure by design. I bridge the gap between rapid execution, intuitive UX,
-                and robust defense. Ultimately, I build tools that help teams move at the
-                speed of thought without ever breaking the system.
-              </motion.p>
-
-              <motion.div className="whoami-stats" variants={staggerContainer}>
-                <motion.div
-                  className="stat-circle stat-olive"
-                  variants={scaleIn}
-                  whileHover={{ y: -10, scale: 1.05, transition: { duration: 0.3, ease: EASE } }}
-                >
-                  <span className="stat-value">3<sup>+</sup></span>
-                  <span className="stat-label">years in<br />product</span>
-                </motion.div>
-                <motion.div
-                  className="stat-circle stat-muted"
-                  variants={scaleIn}
-                  whileHover={{ y: -10, scale: 1.05, transition: { duration: 0.3, ease: EASE } }}
-                >
-                  <span className="stat-value">6<sup>+</sup></span>
-                  <span className="stat-label">projects<br />built</span>
-                </motion.div>
-                <motion.div
-                  className="stat-circle stat-olive"
-                  variants={scaleIn}
-                  whileHover={{ y: -10, scale: 1.05, transition: { duration: 0.3, ease: EASE } }}
-                >
-                  <span className="stat-value">3<sup>+</sup></span>
-                  <span className="stat-label">teams<br />led</span>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          </section>
-
-          {/* ========================  EXPERIENCE  ======================== */}
-          <section className="exp-section" id="work">
-            <motion.div
-              className="exp-stage"
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-            >
-              <motion.img
-                className="exp-heading"
-                src={experienceHeading}
-                alt="Experience"
-                variants={fadeUp}
-              />
-              {experiences.slice(0, 2).map((role, idx) => (
-                <motion.article
-                  key={role.title}
-                  className={`exp-card exp-card-${idx + 1}`}
-                  variants={idx === 0 ? slideLeft : slideRight}
-                  whileHover={{
-                    scale: 1.025,
-                    y: -8,
-                    transition: { duration: 0.3, ease: EASE },
-                  }}
-                >
-                  <img
-                    className="exp-blob"
-                    src={idx === 0 ? experienceBlobLeft : experienceBlobRight}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <motion.div className="exp-card-content" variants={expTextContainer}>
-                    <motion.div className="exp-card-top" variants={fadeUp}>
-                      <span className="exp-num">{String(idx + 1).padStart(2, '0')}</span>
-                      <div className="exp-card-info">
-                        <strong className="exp-title">{role.title}</strong>
-                        <em className="exp-meta">{role.company} · {role.location} / {role.date}</em>
-                      </div>
-                    </motion.div>
-                    <motion.ul className="exp-bullets" variants={fadeUp}>
-                      {role.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </motion.ul>
-                  </motion.div>
-                </motion.article>
-              ))}
-            </motion.div>
-          </section>
-
-          {/* ==========================  SKILLS  ========================== */}
-          <section className="skills-section" id="skills">
-            <motion.img
-              className="skills-reference"
-              src={skillsReference}
-              alt="Skill overview: frontend, design, mobile, and backend"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.3 }}
-            />
+              <div className="skills-grid">
+                {skills.map((skill, index) => (
+                  <article key={skill} className={`skill-card skill-card-${index + 1}`} tabIndex={0}>
+                    <h3>{skill}</h3>
+                    <p>
+                      {skill === 'Frontend' && 'React, TypeScript, animation systems, responsive interfaces.'}
+                      {skill === 'Backend' && 'APIs, auth flows, data modeling, system-level integration.'}
+                      {skill === 'Design' && 'UX architecture, visual systems, micro-interactions, prototypes.'}
+                      {skill === 'Mobile' && 'Flutter experiences, adaptive layouts, product-focused shipping.'}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
           </section>
         </main>
       </div>
-    </MotionConfig>
+    </SmoothScrollProvider>
   )
 }
 
