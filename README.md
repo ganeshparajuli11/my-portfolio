@@ -1,73 +1,31 @@
-# React + TypeScript + Vite
+# Ganesh Parajuli — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Ganesh Parajuli, full-stack developer and product designer in Kathmandu.
 
-Currently, two official plugins are available:
+Built with **React 19, TypeScript, Vite** and **GSAP** (ScrollTrigger, SplitText) with **Lenis** smooth scrolling.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and build to dist/
+npm run preview  # serve the production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things are
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Path | What |
+| --- | --- |
+| `src/data.ts` | All content: bio, experience, projects, skills, research, links. Edit copy here. |
+| `src/components/` | One component per section (Hero, About, Marquee, Experience, Work, Skills, Research, Contact). |
+| `src/lib/gsap.ts` | GSAP plugin registration and shared motion media queries. |
+| `src/lib/blob.ts` | Generates the organic blob shapes and the looping ring paths used in Skills. |
+| `src/styles.css` | Design tokens (palette, type) and all styles. |
+| `public/` | Portraits, CV, research paper PDF, favicon, social preview image. |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Motion and accessibility
+
+- Every animation runs inside `gsap.matchMedia()`; visitors with *reduce motion* turned on get a static, fully readable page (no pinning, no smooth scroll).
+- Display type is real text (Bagel Fat One), not images, so it is selectable, searchable and read by screen readers.
+- The Skills poster is SVG text; a plain list of the same skills sits under it and in screen-reader-only markup.
