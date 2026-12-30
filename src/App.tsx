@@ -7,6 +7,10 @@ import { About } from './components/About'
 import { Marquee } from './components/Marquee'
 import { Experience } from './components/Experience'
 import { Work } from './components/Work'
+import { Design } from './components/Design'
+import { Code } from './components/Code'
+import { Case } from './components/Case'
+import { cases } from './cases'
 import { Skills } from './components/Skills'
 import { Research } from './components/Research'
 import { Contact } from './components/Contact'
@@ -27,28 +31,45 @@ function useSmoothScroll() {
   }, [])
 }
 
+// Two kinds of page, each loaded in full: the home page and /projects/<slug>. Anything else shows home.
+const slug = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+const project = cases.find((c) => c.slug === slug)
+
 export default function App() {
   useSmoothScroll()
 
   // Fonts change text widths; re-measure every trigger once they're ready.
   useEffect(() => {
-    document.fonts?.ready.then(() => ScrollTrigger.refresh())
+    document.fonts?.ready.then(() => {
+      ScrollTrigger.refresh()
+      // The browser looks for a link's section before React has drawn it, so go there now.
+      const { hash } = window.location
+      if (hash.length > 1) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    })
   }, [])
 
   return (
     <>
-      <a className="skip-link" href="#about">
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
       <Nav />
-      <main>
-        <Hero />
-        <About />
-        <Marquee />
-        <Experience />
-        <Work />
-        <Skills />
-        <Research />
+      <main id="main" tabIndex={-1}>
+        {project ? (
+          <Case data={project} />
+        ) : (
+          <>
+            <Hero />
+            <Work />
+            <Design />
+            <Code />
+            <About />
+            <Marquee />
+            <Experience />
+            <Skills />
+            <Research />
+          </>
+        )}
         <Contact />
       </main>
       <div className="grain" aria-hidden="true" />

@@ -2,16 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { profile } from '../data'
 
+// On a project page, section links go back to the home page.
+const home = window.location.pathname === '/' ? '' : '/'
+
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#work', label: 'Work' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#research', label: 'Research' },
+  { href: `${home}#work`, label: 'Work' },
+  { href: `${home}#design`, label: 'Design' },
+  { href: `${home}#code`, label: 'Code' },
+  { href: `${home}#about`, label: 'About' },
+  { href: `${home}#experience`, label: 'Experience' },
+  { href: `${home}#skills`, label: 'Skills' },
+  { href: `${home}#research`, label: 'Research' },
   { href: '#contact', label: 'Contact' },
 ]
 
-function useKathmanduTime() {
+function useLocalTime() {
   const fmt = () =>
     new Intl.DateTimeFormat('en-GB', { timeZone: profile.timezone, hour: '2-digit', minute: '2-digit' }).format(new Date())
   const [time, setTime] = useState(fmt)
@@ -25,7 +30,7 @@ function useKathmanduTime() {
 export function Nav() {
   const ref = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
-  const time = useKathmanduTime()
+  const time = useLocalTime()
 
   // Hide on scroll down, show on scroll up.
   useGSAP(() => {
@@ -46,7 +51,7 @@ export function Nav() {
   return (
     <>
       <header className="nav" ref={ref}>
-        <a className="nav-logo" href="#top" aria-label="Ganesh Parajuli, back to top">
+        <a className="nav-logo" href={`${home}#top`} aria-label="Ganesh Parajuli, home">
           <span className="nav-mark" aria-hidden="true">gp</span>
           <span className="nav-name">Ganesh Parajuli</span>
         </a>
@@ -58,8 +63,8 @@ export function Nav() {
           ))}
         </nav>
         <div className="nav-meta">
-          <span className="nav-time" title="Local time in Kathmandu">
-            <span className="dot" aria-hidden="true" /> KTM {time}
+          <span className="nav-time" title={`Local time in ${profile.location}`}>
+            <span className="dot" aria-hidden="true" /> {profile.timezoneLabel} {time}
           </span>
           <a className="nav-cta" href={profile.cv} target="_blank" rel="noreferrer">
             Résumé
@@ -74,7 +79,7 @@ export function Nav() {
           </button>
         </div>
       </header>
-      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open}>
+      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open} data-lenis-prevent>
         <nav aria-label="Mobile">
           {links.map((l, i) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ ['--i' as string]: i }}>

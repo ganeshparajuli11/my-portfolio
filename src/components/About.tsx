@@ -85,7 +85,6 @@ export function About() {
         </figure>
 
         <div className="about-copy">
-          <p className="eyebrow mono">01 — About</p>
           <h2 className="about-title display" id="about-heading">
             Who am I
           </h2>

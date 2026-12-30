@@ -42,13 +42,11 @@ export function Contact() {
 
   return (
     <section className="contact" id="contact" ref={root} aria-labelledby="contact-heading">
-      <p className="eyebrow mono">06 — Contact</p>
       <h2 className="contact-title display" id="contact-heading">
         Let’s talk
       </h2>
       <p className="contact-lede contact-in">
-        Open to full-time roles and freelance projects in product engineering and design. Tell me what you’re
-        building.
+        Open to full-time design and web development roles, and happy to relocate. Tell me about your team.
       </p>
 
       <Magnetic strength={0.15}>
@@ -77,7 +75,7 @@ export function Contact() {
         <span className="mono">© {year} {profile.name}</span>
         <span className="mono">{profile.location}</span>
         <span className="mono">Built with React, TypeScript & GSAP</span>
-        <a className="mono" href="#top">
+        <a className="mono" href="#main">
           Back to top ↑
         </a>
       </footer>

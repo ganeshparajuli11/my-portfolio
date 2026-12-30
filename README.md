@@ -1,6 +1,6 @@
 # Ganesh Parajuli — Portfolio
 
-Personal portfolio of Ganesh Parajuli, full-stack developer and product designer in Kathmandu.
+Personal portfolio of Ganesh Parajuli, designer and web developer.
 
 Built with **React 19, TypeScript, Vite** and **GSAP** (ScrollTrigger, SplitText) with **Lenis** smooth scrolling.
 
@@ -17,11 +17,13 @@ npm run preview  # serve the production build
 
 | Path | What |
 | --- | --- |
-| `src/data.ts` | All content: bio, experience, projects, skills, research, links. Edit copy here. |
-| `src/components/` | One component per section (Hero, About, Marquee, Experience, Work, Skills, Research, Contact). |
+| `src/data.ts` | All content: bio, experience, skills, research, links, and the lists in Work, Design and Code. Edit copy here. |
+| `src/cases.ts` | The project pages at `/projects/<slug>`. The build writes an HTML file and a sitemap entry for each (see `vite.config.ts`). |
+| `src/components/` | One component per section (Hero, Work, Design, Code, About, Marquee, Experience, Skills, Research, Contact), plus `Compare` (the code and design slider) and `Case` (a project page). |
 | `src/lib/gsap.ts` | GSAP plugin registration and shared motion media queries. |
 | `src/lib/blob.ts` | Generates the organic blob shapes and the looping ring paths used in Skills. |
 | `src/styles.css` | Design tokens (palette, type) and all styles. |
+| `public/work/`, `public/social/` | Website screenshots (1280 × 800) and social media graphics, as WebP. |
 | `public/` | Portraits, CV, research paper PDF, favicon, social preview image. |
 
 ## Motion and accessibility
