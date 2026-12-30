@@ -9,6 +9,7 @@ const links = [
   { href: '#social', label: 'Social design' },
   { href: '#open-source', label: 'Open source' },
   { href: '#skills', label: 'Skills' },
+  { href: '#research', label: 'Research' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -75,7 +76,7 @@ export function Nav() {
           </button>
         </div>
       </header>
-      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open}>
+      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open} data-lenis-prevent>
         <nav aria-label="Mobile">
           {links.map((l, i) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ ['--i' as string]: i }}>

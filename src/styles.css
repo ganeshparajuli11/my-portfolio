@@ -360,14 +360,16 @@ figure {
   position: fixed;
   inset: 0;
   z-index: 700;
-  display: grid;
-  align-items: end;
+  display: flex;
+  overflow-y: auto;
   padding: 100px var(--pad) 48px;
   background: var(--moss);
 }
 
 .mobile-menu nav {
   display: grid;
+  /* Sits at the bottom when there is room, and scrolls from the first link when there isn't. */
+  margin-top: auto;
 }
 
 .mobile-menu[hidden] {
