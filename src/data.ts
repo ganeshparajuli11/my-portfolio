@@ -3,9 +3,10 @@
 export const profile = {
   name: 'Ganesh Parajuli',
   firstName: 'Ganesh',
-  role: 'Full-stack developer & product designer',
-  location: 'Kathmandu, Nepal',
-  timezone: 'Asia/Kathmandu',
+  role: 'Designer & web developer',
+  location: 'Birmingham, UK',
+  timezone: 'Europe/London',
+  timezoneLabel: 'UK',
   email: 'parajuliganesh44@gmail.com',
   cv: '/ganesh-parajuli-cv.pdf',
   links: {
@@ -16,11 +17,11 @@ export const profile = {
 }
 
 export const intro =
-  'I design and build web and mobile products end to end, from the first Figma frame to the production API.'
+  'I design social media graphics and build websites and apps, from the first Figma frame to the live product.'
 
 export const bio = [
   'I started in UI/UX and grew into leading design teams, then moved into engineering so I could ship what I design. Today I work across the whole product: research, interface design, React and TypeScript frontends, Node.js and MongoDB backends, and Flutter apps.',
-  'I also teach cybersecurity, which shapes how I build: I think like an attacker early, so the products I ship are secure by design and not patched later.',
+  'I have also taught networking and security, which shapes how I build: I think like an attacker early, so the products I ship are secure by design and not patched later.',
 ]
 
 export const stats = [
@@ -74,36 +75,55 @@ export const experiences: Role[] = [
   },
 ]
 
+export type Link = { label: string; href: string }
+
+export type Website = {
+  name: string
+  kind: string
+  summary: string
+  image: string
+  tags: string[]
+  link?: Link
+}
+
+/** Websites shown with a screenshot at the top of Work. Screenshots are 1280 × 800 in public/work. */
+export const websites: Website[] = [
+  {
+    name: 'Himalayan Harmony',
+    kind: 'Trail-race website · Design & build',
+    summary:
+      'Race platform with event details, runner registration, a route map and results, built with the team at Blynt Tech.',
+    image: '/work/himalayan-harmony.webp',
+    tags: ['React', 'TypeScript', 'Product design'],
+  },
+  {
+    name: 'GlassTools',
+    kind: 'Web app · Design & build',
+    summary: 'PDF, image and text tools that run in the browser, so files are processed on the visitor’s own device.',
+    image: '/work/glasstools.webp',
+    tags: ['Next.js', 'TypeScript', 'Privacy first'],
+    link: { label: 'Visit site', href: 'https://glass-docs-navy.vercel.app' },
+  },
+  {
+    name: 'The Cozy Cup',
+    kind: 'Coffee brand concept · Design & build',
+    summary: 'A slow, cinematic site for an imagined coffee shop, told in chapters with a sideways-scrolling drinks menu.',
+    image: '/work/cozy-cup.webp',
+    tags: ['Next.js', 'GSAP', 'Brand concept'],
+    link: { label: 'Visit site', href: 'https://the-cozy-cups.vercel.app' },
+  },
+]
+
 export type Project = {
   name: string
   year: string
   kind: string
   summary: string
   tags: string[]
-  links?: { label: string; href: string }[]
+  links?: Link[]
 }
 
 export const projects: Project[] = [
-  {
-    name: 'ScriptRecorder',
-    year: '2026',
-    kind: 'macOS app · Open source',
-    summary:
-      'A native screen recorder with a teleprompter and notes panel that stay invisible in the recording. Full screen, window or region capture, camera bubble, pause and resume.',
-    tags: ['Swift', 'ScreenCaptureKit', 'SwiftUI', 'MIT'],
-    links: [
-      { label: 'Source', href: 'https://github.com/ganeshparajuli11/solveyourscreen-' },
-      { label: 'Website', href: 'https://ganeshparajuli11.github.io/solveyourscreen-/' },
-    ],
-  },
-  {
-    name: 'HimalayanUltra',
-    year: '2025',
-    kind: 'Web platform · Design & build',
-    summary:
-      'Trail-racing platform for discovering events, registering runners and celebrating winners.',
-    tags: ['Product design', 'Full stack'],
-  },
   {
     name: 'Hospital app',
     year: '2025',
@@ -128,6 +148,118 @@ export const projects: Project[] = [
   },
 ]
 
+export type SocialPiece = {
+  title: string
+  format: 'Social post' | 'App store banner'
+  image: string
+  alt: string
+  width: number
+  height: number
+}
+
+/** Social media and app promotion graphics. Images live in public/social. */
+export const social: SocialPiece[] = [
+  {
+    title: 'Python app launch',
+    format: 'Social post',
+    image: '/social/python-download.webp',
+    alt: 'Orange square post with a phone showing the Python Programs app beside its three main features.',
+    width: 1080,
+    height: 1080,
+  },
+  {
+    title: 'Throwback Thursday',
+    format: 'Social post',
+    image: '/social/throwback-thursday.webp',
+    alt: 'Blue-framed square post about Python being inspired by Monty Python’s Flying Circus.',
+    width: 1080,
+    height: 1080,
+  },
+  {
+    title: 'Did you know?',
+    format: 'Social post',
+    image: '/social/did-you-know.webp',
+    alt: 'Lilac-framed square post with a computer, a bug and a character holding a megaphone.',
+    width: 1080,
+    height: 1080,
+  },
+  {
+    title: 'Python Programs',
+    format: 'App store banner',
+    image: '/social/python-programs.webp',
+    alt: 'Pink banner with three phones showing the Python Programs app.',
+    width: 1024,
+    height: 500,
+  },
+  {
+    title: 'C Programs',
+    format: 'App store banner',
+    image: '/social/c-programs.webp',
+    alt: 'White banner with three phones showing the C Programs app.',
+    width: 1024,
+    height: 500,
+  },
+  {
+    title: 'C++ Programs',
+    format: 'App store banner',
+    image: '/social/cpp-programs.webp',
+    alt: 'White banner with the C++ Programs app on a phone in front of two more screens.',
+    width: 1024,
+    height: 500,
+  },
+]
+
+export type OpenSourceProject = {
+  name: string
+  kind: string
+  summary: string
+  tags: string[]
+  links: Link[]
+  image?: string
+}
+
+/** Public repositories with an open source licence. */
+export const openSource: OpenSourceProject[] = [
+  {
+    name: 'OpenNetSim',
+    kind: 'Network simulator · Runs in the browser',
+    summary:
+      'Build a network from routers, switches and PCs, configure it from a real-feeling command line, then follow every packet hop by hop. Includes thirteen guided labs.',
+    image: '/work/opennetsim.webp',
+    tags: ['JavaScript', 'No dependencies', 'MIT'],
+    links: [{ label: 'Source', href: 'https://github.com/ganeshparajuli11/netsim' }],
+  },
+  {
+    name: 'Script Recorder',
+    kind: 'Screen recorder · Mac & Windows',
+    summary: 'Records your screen while a teleprompter and notes stay visible to you and invisible in the video.',
+    image: '/work/script-recorder.webp',
+    tags: ['Swift', 'ScreenCaptureKit', 'MIT'],
+    links: [
+      { label: 'Website', href: 'https://ganeshparajuli11.github.io/solveyourscreen-/' },
+      { label: 'Source', href: 'https://github.com/ganeshparajuli11/solveyourscreen-' },
+    ],
+  },
+  {
+    name: 'ClipMate',
+    kind: 'Menu bar app · Mac',
+    summary: 'Clipboard history, pinned texts, quick screenshots and text copied straight out of images.',
+    image: '/work/clipmate.webp',
+    tags: ['Swift', 'SwiftUI', 'MIT'],
+    links: [
+      { label: 'Website', href: 'https://ganeshparajuli11.github.io/clipmate/' },
+      { label: 'Source', href: 'https://github.com/ganeshparajuli11/clipmate' },
+    ],
+  },
+  {
+    name: 'SysCtl',
+    kind: 'System monitor · Windows',
+    summary: 'Live memory, disk, network and graphics card use in one window, with startup control and power profiles.',
+    tags: ['Python', 'MIT'],
+    links: [{ label: 'Source', href: 'https://github.com/ganeshparajuli11/desktop-optimizer-windows-app' }],
+  },
+]
+
 export type SkillGroup = {
   key: 'frontend' | 'design' | 'backend' | 'mobile'
   label: string
@@ -143,7 +275,7 @@ export const skills: SkillGroup[] = [
   {
     key: 'design',
     label: 'Design',
-    items: ['UI/UX Design & Prototyping', 'Design Systems & Style Guides', 'User Research', 'Figma'],
+    items: ['Social Media Graphics', 'UI/UX Design & Prototyping', 'Design Systems & Style Guides', 'User Research', 'Figma'],
   },
   {
     key: 'backend',
@@ -158,6 +290,8 @@ export const skills: SkillGroup[] = [
 ]
 
 export const marquee = [
+  'Social media design',
+  'Websites',
   'TypeScript',
   'React',
   'Node.js',
@@ -188,6 +322,7 @@ export const paper = {
 }
 
 export const education = [
+  { title: 'MSc Computer Science', place: 'Ulster University, UK', date: 'Expected 2027' },
   { title: 'BSc (Hons) Computer Science', place: 'Herald College, Kathmandu', date: '2022 – 2025' },
   { title: 'UI/UX Design Training', place: 'Mindrisers Institute of Technology', date: '2022' },
 ]

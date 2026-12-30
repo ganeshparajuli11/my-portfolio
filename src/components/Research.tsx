@@ -28,7 +28,7 @@ export function Research() {
   return (
     <section className="research" id="research" ref={root} aria-labelledby="research-heading">
       <div className="research-head">
-        <p className="eyebrow mono">05 — Research</p>
+        <p className="eyebrow mono">07 — Research</p>
         <h2 className="display research-title" id="research-heading">
           Published research
         </h2>

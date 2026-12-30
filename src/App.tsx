@@ -7,6 +7,8 @@ import { About } from './components/About'
 import { Marquee } from './components/Marquee'
 import { Experience } from './components/Experience'
 import { Work } from './components/Work'
+import { Social } from './components/Social'
+import { OpenSource } from './components/OpenSource'
 import { Skills } from './components/Skills'
 import { Research } from './components/Research'
 import { Contact } from './components/Contact'
@@ -47,6 +49,8 @@ export default function App() {
         <Marquee />
         <Experience />
         <Work />
+        <Social />
+        <OpenSource />
         <Skills />
         <Research />
         <Contact />

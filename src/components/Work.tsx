@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
-import { projects } from '../data'
+import { projects, websites } from '../data'
 import { ArrowUpRight } from './Icons'
+import { Screenshot } from './Screenshot'
 
 export function Work() {
   const root = useRef<HTMLElement>(null)
@@ -18,6 +19,9 @@ export function Work() {
           ease: 'elastic.out(1, 0.55)',
           stagger: 0.05,
           scrollTrigger: { trigger: '.work-title', start: 'top 85%' },
+        })
+        gsap.utils.toArray<HTMLElement>('.site').forEach((site) => {
+          gsap.from(site, { y: 60, opacity: 0, duration: 1, scrollTrigger: { trigger: site, start: 'top 88%' } })
         })
         gsap.utils.toArray<HTMLElement>('.project').forEach((row) => {
           const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%' } })
@@ -70,16 +74,42 @@ export function Work() {
         <h2 className="work-title display" id="work-heading">
           Work
         </h2>
-        <p className="work-lede">Products I designed, built, or both. Shipped to real users.</p>
+        <p className="work-lede">Websites and products I designed, built, or both.</p>
       </div>
 
+      <ul className="sites">
+        {websites.map((w) => (
+          <li key={w.name} className="site">
+            <Screenshot src={w.image} alt={`${w.name} home page`} />
+            <div className="site-copy">
+              <h3 className="site-name">{w.name}</h3>
+              <p className="project-kind mono">{w.kind}</p>
+              <p>{w.summary}</p>
+              <ul className="tags" aria-label="Tags">
+                {w.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {w.link && (
+                <div className="project-links">
+                  <a href={w.link.href} target="_blank" rel="noreferrer" aria-label={`${w.link.label}: ${w.name}`}>
+                    {w.link.label} <ArrowUpRight />
+                  </a>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="work-sub mono">More work</h3>
       <ol className="work-list">
         {projects.map((p, i) => (
           <li key={p.name} className="project" data-kind={p.kind}>
             <span className="project-rule" aria-hidden="true" />
             <span className="project-idx mono project-in">{String(i + 1).padStart(2, '0')}</span>
             <div className="project-main">
-              <h3 className="project-name project-in">{p.name}</h3>
+              <h4 className="project-name project-in">{p.name}</h4>
               <p className="project-kind mono project-in">{p.kind}</p>
             </div>
             <div className="project-detail project-in">

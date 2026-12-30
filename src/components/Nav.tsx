@@ -6,12 +6,13 @@ const links = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#work', label: 'Work' },
+  { href: '#social', label: 'Social design' },
+  { href: '#open-source', label: 'Open source' },
   { href: '#skills', label: 'Skills' },
-  { href: '#research', label: 'Research' },
   { href: '#contact', label: 'Contact' },
 ]
 
-function useKathmanduTime() {
+function useLocalTime() {
   const fmt = () =>
     new Intl.DateTimeFormat('en-GB', { timeZone: profile.timezone, hour: '2-digit', minute: '2-digit' }).format(new Date())
   const [time, setTime] = useState(fmt)
@@ -25,7 +26,7 @@ function useKathmanduTime() {
 export function Nav() {
   const ref = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
-  const time = useKathmanduTime()
+  const time = useLocalTime()
 
   // Hide on scroll down, show on scroll up.
   useGSAP(() => {
@@ -58,8 +59,8 @@ export function Nav() {
           ))}
         </nav>
         <div className="nav-meta">
-          <span className="nav-time" title="Local time in Kathmandu">
-            <span className="dot" aria-hidden="true" /> KTM {time}
+          <span className="nav-time" title={`Local time in ${profile.location}`}>
+            <span className="dot" aria-hidden="true" /> {profile.timezoneLabel} {time}
           </span>
           <a className="nav-cta" href={profile.cv} target="_blank" rel="noreferrer">
             Résumé

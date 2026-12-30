@@ -221,9 +221,10 @@ figure {
 .nav {
   position: fixed;
   top: 14px;
-  left: 50%;
+  /* Centred with margins, because GSAP overwrites translate when it hides the bar. */
+  inset-inline: 0;
+  margin-inline: auto;
   z-index: 800;
-  translate: -50% 0;
   width: min(1240px, calc(100% - 24px));
   display: flex;
   align-items: center;
@@ -1029,6 +1030,218 @@ figure {
   white-space: nowrap;
 }
 
+/* -------------------------------------------- websites, social, open source */
+
+.shot {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--forest);
+  box-shadow: 0 30px 50px -34px rgb(31 43 30 / 0.6);
+}
+
+.shot-bar {
+  display: flex;
+  gap: 6px;
+  padding: 11px 14px;
+}
+
+.shot-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sage-2);
+  opacity: 0.55;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+.site-copy {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+}
+
+.site-copy .project-kind {
+  margin-top: 0;
+}
+
+.site-name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 2.7vw, 42px);
+  line-height: 1.05;
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 88px) clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(72px, 9vw, 128px);
+}
+
+.site {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+/* The first site leads: picture and copy side by side across the full width. */
+.site:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+}
+
+.work-sub {
+  margin: 0 0 16px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.work h4 {
+  margin: 0;
+}
+
+.social {
+  background: var(--sage);
+}
+
+.social-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(96px, 12vw, 160px) var(--pad);
+}
+
+.social .eyebrow {
+  color: var(--forest);
+}
+
+.social-title {
+  margin: 18px 0 20px;
+  font-size: clamp(88px, 14vw, 220px);
+  color: var(--cream);
+}
+
+.social-lede {
+  max-width: 44ch;
+  font-size: 1.15em;
+}
+
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(16px, 2.4vw, 32px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.piece button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+  box-shadow: 0 26px 40px -30px rgb(31 43 30 / 0.7);
+  transition: translate 0.5s var(--ease), rotate 0.5s var(--ease);
+}
+
+.piece button:hover {
+  translate: 0 -6px;
+  rotate: -1deg;
+}
+
+.piece img {
+  width: 100%;
+  height: auto;
+}
+
+.piece-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.piece-caption .mono {
+  font-weight: 400;
+}
+
+.viewer {
+  max-width: min(1080px, 94vw);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.viewer::backdrop {
+  background: rgb(31 43 30 / 0.86);
+}
+
+.viewer img {
+  width: auto;
+  height: auto;
+  max-height: 80svh;
+  margin: 0 auto;
+  border-radius: 18px;
+}
+
+.viewer form {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.viewer .btn {
+  border: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.oss {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(96px, 12vw, 160px) var(--pad) clamp(56px, 8vw, 110px);
+}
+
+.oss-title {
+  margin: 18px 0 clamp(40px, 5vw, 64px);
+  font-size: clamp(56px, 11vw, 176px);
+  color: var(--moss);
+}
+
+.oss-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+
+.oss-item {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.oss-item-text {
+  align-content: center;
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 36px;
+  background: var(--cream-2);
+}
+
 /* ------------------------------------------------------------------- skills */
 
 .skills {
@@ -1437,6 +1650,11 @@ figure {
     grid-template-columns: 1fr;
   }
 
+  .site:first-child {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
   .skill-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1573,6 +1791,19 @@ figure {
 
   .work-head {
     grid-template-columns: 1fr;
+  }
+  .sites,
+  .oss-list {
+    grid-template-columns: 1fr;
+  }
+  .pieces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .piece-wide {
+    grid-column: 1 / -1;
+  }
+  .piece:first-child {
+    grid-column: 1 / -1;
   }
 }
 

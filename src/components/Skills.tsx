@@ -135,7 +135,7 @@ export function Skills() {
 
   return (
     <section className="skills" id="skills" ref={root} aria-labelledby="skills-heading">
-      <p className="eyebrow mono skills-eyebrow">04 — Skills</p>
+      <p className="eyebrow mono skills-eyebrow">06 — Skills</p>
       <div className="skills-stage">
         <svg className="sk-blob sk-blob-tr" viewBox="0 0 100 100" aria-hidden="true">
           <path d={blobTR[0]} />
