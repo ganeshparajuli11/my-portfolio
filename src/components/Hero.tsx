@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap'
 import { blobPath } from '../lib/blob'
 import { intro, profile } from '../data'
-import { ArrowUpRight, GitHubIcon, InstagramIcon, LinkedInIcon } from './Icons'
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from './Icons'
 import { Magnetic } from './Magnetic'
 
 const blobA = blobPath({ seed: 11, points: 8, variance: 0.16 })
@@ -20,8 +20,8 @@ export function Hero() {
 
         // Intro: curtain lifts, letters bounce up like they're made of jelly.
         const tl = gsap.timeline({ delay: 0.15 })
-        tl.to('.curtain', { yPercent: -100, duration: 1.05, ease: 'expo.inOut' })
-          .from(
+        if (!window.location.hash) tl.to('.curtain', { yPercent: -100, duration: 1.05, ease: 'expo.inOut' })
+        tl.from(
             chars,
             {
               yPercent: 120,
@@ -61,7 +61,7 @@ export function Hero() {
         }
       })
       mm.add(MOTION.reduced, () => {
-        gsap.set('.curtain', { display: 'none' })
+        if (!window.location.hash) gsap.set('.curtain', { display: 'none' })
       })
     },
     { scope: root },
@@ -69,9 +69,12 @@ export function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <div className="curtain" aria-hidden="true">
-        <span>Ganesh Parajuli — Portfolio ’26</span>
-      </div>
+      {/* Skipped when a link opens the page at a section. */}
+      {!window.location.hash && (
+        <div className="curtain" aria-hidden="true">
+          <span>Ganesh Parajuli</span>
+        </div>
+      )}
 
       <div className="hero-top">
         <span className="hero-reveal mono">{profile.name}</span>
@@ -120,20 +123,20 @@ export function Hero() {
           <p className="hero-intro">{intro}</p>
           <div className="hero-actions">
             <Magnetic>
-              <a className="btn btn-dark" href="#work">
-                See my work <ArrowUpRight />
+              <a className="btn btn-dark" href="#design">
+                See my design
               </a>
             </Magnetic>
             <Magnetic>
-              <a className="btn btn-ghost" href="#contact">
-                Get in touch
+              <a className="btn btn-dark" href="#code">
+                See my code
               </a>
             </Magnetic>
           </div>
         </div>
       </div>
 
-      <a className="scroll-cue hero-reveal" href="#about" aria-label="Scroll to about">
+      <a className="scroll-cue hero-reveal" href="#work" aria-label="Scroll to work">
         <span className="mono">Scroll</span>
         <span className="scroll-line" aria-hidden="true" />
       </a>

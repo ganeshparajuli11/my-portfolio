@@ -79,6 +79,8 @@ export type Link = { label: string; href: string }
 
 export type Website = {
   name: string
+  /** Slug of a page in cases.ts. */
+  project?: string
   kind: string
   summary: string
   image: string
@@ -86,10 +88,11 @@ export type Website = {
   link?: Link
 }
 
-/** Websites shown with a screenshot at the top of Work. Screenshots are 1280 × 800 in public/work. */
+/** Websites shown with a screenshot in Work, after Taan. Screenshots are 1280 × 800 in public/work. */
 export const websites: Website[] = [
   {
     name: 'Himalayan Harmony',
+    project: 'himalayan-harmony',
     kind: 'Trail-race website · Design & build',
     summary:
       'Race platform with event details, runner registration, a route map and results, built with the team at Blynt Tech.',
@@ -114,6 +117,7 @@ export const websites: Website[] = [
   },
 ]
 
+/** Product and web design without public screenshots, listed in Design. */
 export type Project = {
   name: string
   year: string
@@ -211,6 +215,8 @@ export const social: SocialPiece[] = [
 
 export type OpenSourceProject = {
   name: string
+  /** Slug of a page in cases.ts. */
+  project?: string
   kind: string
   summary: string
   tags: string[]
@@ -222,6 +228,7 @@ export type OpenSourceProject = {
 export const openSource: OpenSourceProject[] = [
   {
     name: 'OpenNetSim',
+    project: 'opennetsim',
     kind: 'Network simulator · Runs in the browser',
     summary:
       'Build a network from routers, switches and PCs, configure it from a real-feeling command line, then follow every packet hop by hop. Includes thirteen guided labs.',

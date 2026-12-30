@@ -42,7 +42,6 @@ export function Contact() {
 
   return (
     <section className="contact" id="contact" ref={root} aria-labelledby="contact-heading">
-      <p className="eyebrow mono">08 — Contact</p>
       <h2 className="contact-title display" id="contact-heading">
         Let’s talk
       </h2>
@@ -76,7 +75,7 @@ export function Contact() {
         <span className="mono">© {year} {profile.name}</span>
         <span className="mono">{profile.location}</span>
         <span className="mono">Built with React, TypeScript & GSAP</span>
-        <a className="mono" href="#top">
+        <a className="mono" href="#main">
           Back to top ↑
         </a>
       </footer>

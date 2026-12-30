@@ -87,7 +87,6 @@ export function Experience() {
       <div className="exp-pin">
         <div className="exp-track" ref={track}>
           <header className="exp-head">
-            <p className="eyebrow mono">02 — Experience</p>
             <h2 className="exp-title display" id="exp-heading">
               Experience
             </h2>
