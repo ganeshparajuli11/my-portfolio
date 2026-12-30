@@ -982,8 +982,10 @@ figure {
   align-content: start;
 }
 
-/* The first site leads: picture and copy side by side across the full width. */
-.site:first-child {
+/* The first site leads: picture and copy side by side across the full width.
+   With an even number, the last one would sit alone, so it does the same. */
+.site:first-child,
+.site:last-child:nth-child(even) {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
   gap: clamp(24px, 4vw, 56px);
@@ -1854,7 +1856,8 @@ figure {
     grid-template-columns: 1fr;
   }
 
-  .site:first-child {
+  .site:first-child,
+  .site:last-child:nth-child(even) {
     grid-template-columns: 1fr;
     align-items: start;
   }

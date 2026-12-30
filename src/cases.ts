@@ -66,6 +66,47 @@ export const cases: Case[] = [
     ],
   },
   {
+    slug: 'moodfirst',
+    name: 'Moodfirst',
+    kind: 'AI design skill',
+    summary: 'A free skill that makes AI coding tools stop and agree on a design with you before they write the site.',
+    facts: [
+      { label: 'Role', value: 'Concept and direction' },
+      { label: 'Made with', value: 'JavaScript, Next.js, GSAP, Claude Code' },
+      { label: 'Year', value: '2026' },
+      { label: 'Licence', value: 'MIT' },
+    ],
+    links: [
+      { label: 'See it live', href: 'https://ganeshparajuli11.github.io/moodfirst/' },
+      { label: 'Source', href: 'https://github.com/ganeshparajuli11/moodfirst' },
+    ],
+    cover: { image: '/work/moodfirst.webp', alt: 'Moodfirst home page with the words Pick the look before the code beside four paint colours.', caption: 'Visitors can switch this page between three looks' },
+    sections: [
+      {
+        title: 'The problem',
+        body: 'Most people now build with AI, and everyone wants something new. But a vague request gets an average page, and the colours and spacing drift each time a new session starts.',
+      },
+      {
+        title: 'Choose first',
+        body: 'The AI tool studies real websites, then shows three different directions as live pages on one board. You pick one or mix them, then choose the animation, the theme and the tools to build with.',
+        shots: [
+          { image: '/work/moodfirst-board.webp', alt: 'Choice board for a perfume shop, with a dark green direction shown as a live page.', caption: 'The choice board for a made-up perfume brand' },
+        ],
+      },
+      {
+        title: 'Remember it',
+        body: 'Every decision is saved in the project, so the next session, or another AI tool, carries on from the same design. A checker lists colours and fonts that are not part of it.',
+      },
+      {
+        title: 'The sample',
+        body: 'The first perfume page used flat colour and drawn shapes. I asked for real photos and a more premium feel, so it became a film that plays as you scroll.',
+        shots: [
+          { image: '/work/moodfirst-perfume.webp', alt: 'Sample perfume site: a yellow glass bottle in front of the words Low Sun.', caption: 'The finished sample. Photos are from Unsplash.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'opennetsim',
     name: 'OpenNetSim',
     kind: 'Network simulator',

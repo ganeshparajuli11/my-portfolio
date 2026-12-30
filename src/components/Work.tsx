@@ -65,7 +65,7 @@ export function Work() {
       <ul className="sites">
         {websites.map((w) => (
           <li key={w.name} className="site">
-            <Screenshot src={w.image} alt={`${w.name} home page`} />
+            <Screenshot src={w.image} alt={w.alt ?? `${w.name} home page`} />
             <div className="site-copy">
               <h3 className="site-name">{w.name}</h3>
               <p className="project-kind mono">{w.kind}</p>

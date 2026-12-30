@@ -7,7 +7,7 @@ export const profile = {
   location: 'Birmingham, UK',
   timezone: 'Europe/London',
   timezoneLabel: 'UK',
-  email: 'parajuliganesh44@gmail.com',
+  email: 'ganeshparajuli724@gmail.com',
   cv: '/ganesh-parajuli-cv.pdf',
   links: {
     github: 'https://github.com/ganeshparajuli11',
@@ -84,12 +84,25 @@ export type Website = {
   kind: string
   summary: string
   image: string
+  /** Describes the picture when it isn't the project's home page. */
+  alt?: string
   tags: string[]
   link?: Link
 }
 
-/** Websites shown with a screenshot in Work, after Taan. Screenshots are 1280 × 800 in public/work. */
+/** Projects shown with a screenshot in Work, after Taan. The first leads at full width. Screenshots are 1280 × 800 in public/work. */
 export const websites: Website[] = [
+  {
+    name: 'Moodfirst',
+    project: 'moodfirst',
+    kind: 'AI design skill · Open source',
+    summary:
+      'Helps people who build with AI choose a look before any code is written. This perfume site is a sample made with it.',
+    image: '/work/moodfirst-perfume.webp',
+    alt: 'Sample perfume site: a yellow glass bottle in front of the words Low Sun.',
+    tags: ['AI tools', 'Web design', 'GSAP', 'MIT'],
+    link: { label: 'Open the sample', href: 'https://ganeshparajuli11.github.io/moodfirst/perfume/' },
+  },
   {
     name: 'Himalayan Harmony',
     project: 'himalayan-harmony',
